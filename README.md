@@ -1,10 +1,10 @@
-# Swift References
+# Swift LookUp
 
 Cmd+Click navigation for Swift files in VS Code.
 
-![Swift References demo](media/demo.gif)
+![Swift LookUp demo](https://raw.githubusercontent.com/codergon/swift-lookup/271935a58d36f5af7bc55ec8e33ee1187a712fe6/media/demo.gif)
 
-Swift References adds a lightweight Go to Definition provider and basic Find All References support for `.swift` files. It is built for projects where you want quick navigation without waiting on a full language server setup.
+Swift LookUp adds a lightweight Go to Definition provider and basic Find All References support for `.swift` files. It is built for projects where you want quick navigation without waiting on a full language server setup.
 
 ## What it supports
 

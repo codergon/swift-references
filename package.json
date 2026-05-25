@@ -1,19 +1,19 @@
 {
-  "name": "swift-references",
-  "displayName": "Swift References",
+  "name": "swift-lookup",
+  "displayName": "Swift LookUp",
   "description": "Cmd+Click navigation and reference search for Swift files.",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "publisher": "codergon",
   "icon": "media/icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codergon/swift-references.git"
+    "url": "https://github.com/codergon/swift-lookup.git"
   },
   "bugs": {
-    "url": "https://github.com/codergon/swift-references/issues"
+    "url": "https://github.com/codergon/swift-lookup/issues"
   },
-  "homepage": "https://github.com/codergon/swift-references#readme",
+  "homepage": "https://github.com/codergon/swift-lookup#readme",
   "engines": {
     "vscode": "^1.90.0"
   },
