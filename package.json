@@ -1,15 +1,37 @@
 {
   "name": "swift-references",
   "displayName": "Swift References",
-  "description": "Jump to Swift declarations with Cmd+Click in VS Code.",
-  "version": "0.0.1",
-  "publisher": "local-dev",
+  "description": "Cmd+Click navigation and reference search for Swift files.",
+  "version": "0.1.1",
+  "publisher": "codergon",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codergon/swift-references.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codergon/swift-references/issues"
+  },
+  "homepage": "https://github.com/codergon/swift-references#readme",
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
     "Programming Languages"
   ],
+  "keywords": [
+    "swift",
+    "go to definition",
+    "references",
+    "navigation",
+    "sourcekit"
+  ],
+  "preview": true,
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
   "activationEvents": [
     "onLanguage:swift"
   ],
@@ -31,11 +53,14 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "vscode:prepublish": "npm run compile"
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "publish": "vsce publish"
   },
   "devDependencies": {
     "@types/node": "^20.14.8",
     "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^2.32.0",
     "typescript": "^5.5.2"
   }
 }

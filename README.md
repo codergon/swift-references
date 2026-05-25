@@ -1,10 +1,14 @@
 # Swift References
 
-Minimal VS Code extension that enables Cmd+Click / Go to Definition for common Swift declarations.
+Cmd+Click navigation for Swift files in VS Code.
 
-## MVP Behavior
+![Swift References demo](media/demo.gif)
 
-When the cursor is on a Swift symbol, the extension searches workspace `.swift` files for declarations like:
+Swift References adds a lightweight Go to Definition provider and basic Find All References support for `.swift` files. It is built for projects where you want quick navigation without waiting on a full language server setup.
+
+## What it supports
+
+The extension scans workspace Swift files for common declarations:
 
 ```swift
 struct ProfileView: View {}
@@ -18,9 +22,42 @@ var isEnabled = true
 typealias UserID = String
 ```
 
-If a declaration is found, VS Code shows the Cmd+Hover underline and Cmd+Click jumps to it.
+When VS Code finds a match, Cmd+Hover shows the clickable underline and Cmd+Click jumps to the declaration.
 
-## Run Locally
+The lookup ranks candidates before jumping. For example, this call:
+
+```swift
+trackerStore.trackerName(for: trackerID)
+```
+
+prefers:
+
+```swift
+func trackerName(for trackerID: UUID) -> String?
+```
+
+rather than:
+
+```swift
+let trackerName: String
+```
+
+## Features
+
+- Go to Definition for Swift symbols.
+- Cmd+Hover and Cmd+Click support through VS Code's native definition API.
+- Basic Find All References support.
+- Ranking for duplicate names, with same-file and same-folder matches preferred.
+- Function-call detection, so `name(...)` prefers `func name` over `let name`.
+- Line comments and string literals are ignored during reference search.
+
+## Limits
+
+This extension uses text-based scanning. It does not replace SourceKit-LSP.
+
+It can miss or mis-rank symbols in projects with heavy overloads, generated code, cross-module symbols, nested declarations, or multiple declarations with the same name.
+
+## Development
 
 1. Run `npm install`.
 2. Run `npm run compile`.
@@ -28,4 +65,10 @@ If a declaration is found, VS Code shows the Cmd+Hover underline and Cmd+Click j
 4. Press `F5` to launch an Extension Development Host.
 5. Open a Swift project in that host and try Cmd+Click on Swift symbols.
 
-This is intentionally text-based and lightweight. For full Swift semantic accuracy, the next step is integrating SourceKit-LSP.
+## Packaging
+
+```bash
+npm run package
+```
+
+That creates a `.vsix` file you can install locally or upload to the Visual Studio Marketplace.
